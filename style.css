@@ -1,0 +1,205 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #e8e4de;
+  --panel: #dedad4;
+  --border: #bbb6ae;
+  --text: #1a1916;
+  --muted: #7a756d;
+  --btn-bg: #9b9891;
+  --btn-text: #1a1916;
+  --accent: #3b6fd4;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* ── LEFT: maze panel ── */
+.maze-panel {
+  position: relative;
+  overflow: hidden;
+  background: #d6d2cb;
+}
+
+.maze-panel canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* ── RIGHT: login form ── */
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 56px;
+  background: var(--panel);
+  position: relative;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+.form-panel::before {
+  content: 'ZUNO';
+  position: absolute;
+  bottom: -30px;
+  right: -20px;
+  font-size: 220px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.04);
+  letter-spacing: -8px;
+  user-select: none;
+  pointer-events: none;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 36px;
+  letter-spacing: -0.5px;
+}
+
+.field {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.field input {
+  width: 100%;
+  padding: 15px 18px;
+  background: rgba(255,255,255,0.35);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.field input::placeholder { color: var(--muted); }
+
+.field input:focus {
+  border-color: var(--btn-bg);
+  background: rgba(255,255,255,0.6);
+}
+
+.btn-login {
+  width: 100%;
+  padding: 15px;
+  margin-top: 4px;
+  background: var(--btn-bg);
+  border: none;
+  border-radius: 10px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--btn-text);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.3px;
+}
+
+.btn-login:hover { background: #8a8680; }
+.btn-login:active { transform: scale(0.99); }
+
+.forgot {
+  text-align: center;
+  margin: 18px 0 32px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  transition: color 0.15s;
+}
+.forgot:hover { color: var(--accent); }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 20px;
+  opacity: 0.6;
+}
+
+.btn-fb {
+  width: 100%;
+  padding: 14px;
+  background: var(--btn-bg);
+  border: none;
+  border-radius: 10px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--btn-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  transition: background 0.2s;
+}
+.btn-fb:hover { background: #8a8680; }
+
+.fb-icon {
+  width: 22px;
+  height: 22px;
+  background: #1877f2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.fb-icon svg { width: 13px; height: 13px; fill: white; }
+
+.btn-create {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn-create:hover { background: rgba(59,111,212,0.06); border-color: var(--accent); }
+
+/* entrance animation */
+.form-panel > * {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.5s ease forwards;
+}
+h1                  { animation-delay: 0.05s; }
+.field:nth-child(2) { animation-delay: 0.12s; }
+.field:nth-child(3) { animation-delay: 0.18s; }
+.btn-login          { animation-delay: 0.24s; }
+.forgot             { animation-delay: 0.28s; }
+.divider            { animation-delay: 0.32s; }
+.btn-fb             { animation-delay: 0.36s; }
+.btn-create         { animation-delay: 0.40s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  body { grid-template-columns: 1fr; }
+  .maze-panel { display: none; }
+  .form-panel { padding: 48px 28px; }
+}

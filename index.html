@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log into Zuno</title>
+  <link href="style.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LEFT: Canvas maze -->
+  <div class="maze-panel">
+    <canvas id="mazeCanvas"></canvas>
+  </div>
+
+  <!-- RIGHT: Login form -->
+  <div class="form-panel">
+    <h1>Log into zuno</h1>
+
+    <div class="field">
+      <input type="text" placeholder="Mobile number or username or email" autocomplete="username"/>
+    </div>
+
+    <div class="field">
+      <input type="password" placeholder="Password" autocomplete="current-password"/>
+    </div>
+
+    <button class="btn-login">Log in</button>
+
+    <a href="#" class="forgot">Forgot password?</a>
+
+    <div class="divider"></div>
+
+    <button class="btn-fb">
+      <span class="fb-icon">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </span>
+      Log in with Facebook
+    </button>
+
+    <button class="btn-create">Create new account</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
